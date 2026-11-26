@@ -40,14 +40,14 @@ const projectData = {
     title: "Brushfactory",
     card: {
       chip: "Live Product",
-      blurb: "Universal brush conversion for digital artists. Bring your favorite brushes with you when you switch between Photoshop, Procreate, Clip Studio Paint, and Krita.",
+      blurb: "A live brush converter for Photoshop, Procreate, Clip Studio Paint, Krita and GIMP, with transparent notes about what each format can preserve.",
       image: "images/brushfactory-home.jpg"
     },
     meta: [
       { label: "Type",  value: "Live product" },
       { label: "Role",  value: "Design & build" },
       { label: "Stack", value: "Python, SQLite, Stripe" },
-      { label: "Status", value: "In development" }
+      { label: "Status", value: "Live · actively maintained" }
     ],
     feature: {
       mediaSide: "left",
@@ -56,18 +56,18 @@ const projectData = {
         type: "image",
         fit: "contain",
         src: "images/brushfactory-home.jpg",
-        alt: "The Brushfactory home page: the four supported formats, and a table showing which brush settings carry over exactly between Photoshop, Procreate, Clip Studio and Krita"
+        alt: "The current Brushfactory website, with conversion tools for Photoshop, Procreate, Clip Studio Paint, Krita and GIMP"
       },
       heading: "Your brushes, wherever you draw.",
-      body: "Brushes do not move between drawing apps. Every app stores them in its own undocumented binary format, and most converters get around that by flattening the brush into a stamp, which loses the pressure settings and the grain. Brushfactory writes real settings for the target app instead, and the site carries a table showing which settings come across exactly and which ones get matched as closely as the target app allows.",
+      body: "Brush settings do not transfer directly between drawing apps. Brushfactory translates them into the target application's native format, with conversion notes showing where a feature can be preserved and where it needs an approximation.",
       actions: [
         { href: "https://brushfactory.co", label: "Visit brushfactory.co", style: "primary", external: true, icon: "fa-arrow-right", iconTurn: true },
         { project: "brushfactory", label: "How I built it", style: "secondary" }
       ]
     },
     lede: [
-      { label: "The Problem", text: "When you switch drawing apps, your brushes get left behind. Every app stores brushes in its own undocumented binary format, and their settings rarely line up one-to-one. Most converters cheat by flattening the brush tip into a static stamp. There is a real need for artists to keep functional, living brushes when moving between programs, so I built Brushfactory to fix this." },
-      { label: "What It Is",  text: "Brushfactory reads a brush file into a universal format and writes native, working settings for the target app instead of faking them. It handles Photoshop, Procreate, Clip Studio Paint, and Krita in any direction. The live site offers three free conversions a month, with a paid tier for unlimited use and batch conversion. I am continuously adding new formats based on user demand." }
+      { label: "The Problem", text: "Artists develop a feel for their brushes, but that behavior is difficult to carry into another drawing application. File formats and brush engines describe texture, pressure and spacing differently. I built Brushfactory to translate those settings and explain the compromises each target format requires." },
+      { label: "What It Is", text: "The live converter supports Photoshop, Procreate, Clip Studio Paint, Krita and GIMP. MediBang receives a brush-tip image and settings sheet for manual setup. As of November 2026, the free plan includes three conversions a month; Pro and the day pass allow 100 conversions per 24 hours, including batch processing." }
     ],
     sections: [
       {
@@ -82,11 +82,11 @@ python main.py batch    packs/ --to sut -o bundle.zip`
       },
       {
         heading: "The Hard Part Is Feel",
-        body: "Copying numerical settings is only half the battle. Two brushes can share identical size, spacing, and opacity values yet feel completely different on the canvas. Each app interprets math differently, and features like grain textures and pressure response carry most of a brush's character. Manual visual inspection wasn't consistent enough across four formats and hundreds of conversions, so I shifted to automated measurement."
+        body: "Two brushes can share size, spacing and opacity values yet feel different on the canvas. Each application interprets the settings through its own brush engine. I added automated comparisons to check the mapping consistently across formats, alongside importing files and testing their behavior in the target applications."
       },
       {
         heading: "Measuring Drift",
-        body: "I built a testing harness that takes a source brush, converts it to every other format, reads each output back through the real codecs, and compares them against the original. It checks size, spacing, opacity, grain, and dynamics, flagging anything that drifts more than 2%. It also renders a comparison sheet containing the tip, grain, and a test stroke for every format. Because everything is rendered through a unified engine, any visual discrepancy represents actual mapping drift rather than differing app UI rendering.",
+        body: "I built a harness that converts a source brush, reads the output back through the codecs, and compares size, spacing, opacity, grain and dynamics. It flags settings that drift more than 2% and renders comparison sheets through one shared renderer. These checks expose mapping differences; they do not establish that different applications will render an identical stroke. Native-app testing is still needed to assess how a brush feels.",
         code: {
           file: "Plaintext",
           src: `test_brushes/converted/<brush>/
@@ -100,12 +100,12 @@ cohesion_report.txt    size / spacing / opacity / grain / dynamics
       },
       {
         heading: "Transparent Support Status",
-        body: "The homepage features a support table showing what carries over—either as an exact match or as close as the target app allows. A deeper fidelity report outlines support statuses and format limitations. For instance, wet media between Procreate and Clip Studio is approximated, tilt and speed dynamics only partially map onto Krita, and Clip Studio automatically resamples textures exceeding 1024 pixels.",
-        note: "The homepage table, fidelity report, and converter status view are three synchronized projections of the same underlying dataset, backed by a cross-reference system to maintain consistency."
+        body: "The interface distinguishes native conversion from manual setup and names adjustments in the result. The fidelity report documents limits such as approximated wet-media behavior, partial tilt and speed mapping in Krita, and GIMP grain settings with no equivalent. MediBang exports are labeled as a tip image and settings sheet rather than a native brush file.",
+        note: "Format support evolves with the product. The linked live fidelity report is the reference for current compatibility and known limitations."
       },
       {
         heading: "Building for the Future",
-        body: "Brushfactory provides a solid foundation proving that cross-platform brush parity is genuinely possible. My current focus is refining edge cases and expanding format support. Long-term, I plan to evolve the platform into a marketplace where digital artists can buy and sell brushes for all platforms simultaneously."
+        body: "The result is a live product with a conversion workflow, account plans, batch processing and published compatibility notes. I continue to refine format coverage and edge cases. Keeping adjustment notes close to each result helps artists decide what to test in their target application."
       }
     ],
     links: [
@@ -121,14 +121,14 @@ cohesion_report.txt    size / spacing / opacity / grain / dynamics
     title: "DMARC Network Analysis",
     card: {
       chip: "R Pipeline",
-      blurb: "A reproducible R pipeline for cleaning visitor logs from 90+ food pantry locations. It joins logs with ACS Census data, maps them geographically, and forecasts future demand.",
+      blurb: "A 2025 R analysis joining food pantry visitor logs with Census data to map service patterns and model demand.",
       image: "images/dmarc4.png"
     },
     meta: [
       { label: "Organization", value: "DMARC Food Pantry" },
       { label: "Role",         value: "Predictive Modeling" },
       { label: "Tech Stack",   value: "R, Tidyverse, GIS" },
-      { label: "Focus",        value: "Methodology" }
+      { label: "Project year", value: "2025" }
     ],
     feature: {
       mediaSide: "right",
@@ -140,14 +140,14 @@ cohesion_report.txt    size / spacing / opacity / grain / dynamics
         alt: "A map of the Des Moines metro shaded by pantry visitor density per zip code"
       },
       heading: "DMARC Network Analysis",
-      body: "Leveraging R and geospatial analysis (leaflet) to uncover service gaps in the DMARC Food Pantry Network. By merging transaction logs with ACS Census data, I mapped visitor density to identify high-need areas and utilized predictive modeling to forecast a 2025 surge in demand within specific demographic groups.",
+      body: "I joined visitor logs with ACS Census data, mapped geographic patterns in Leaflet, and modeled monthly pantry demand. This case study presents the original 2025 analysis and its assumptions.",
       actions: [
         { project: "dmarc", label: "View Case Study", style: "primary", icon: "fa-arrow-right" }
       ]
     },
     lede: [
-      { label: "The Challenge", text: "The DMARC Food Pantry Network generates a massive dataset of transactional visitor logs. However, the data was unstructured and lacked the demographic context needed to make informed decisions about resource allocation and new pantry locations." },
-      { label: "The Solution",  text: "I built a reproducible data pipeline in R that cleaned raw logs, enriched them with ACS Census data, and utilized predictive modeling. This analysis provided DMARC with actionable insights into seasonal trends, shifting demographics, and geographic service gaps." }
+      { label: "The Challenge", text: "Food pantry visitor logs show who used the network, but understanding geographic coverage also requires demographic context. The records needed consistent fields before they could be compared over time and joined to Census data." },
+      { label: "The Analysis", text: "In this 2025 project, I built an R pipeline to clean the logs, join ACS Census data and produce maps and a monthly demand model. The outputs describe recorded usage and potential service gaps. The forecast below is the original projection for 2025, not a current forecast or a reported count of actual visits." }
     ],
     sections: [
       {
@@ -201,7 +201,8 @@ leaflet_map <- leaflet(iowa_map_data) %>%
       },
       {
         heading: "Time-Series Forecasting",
-        body: "To help DMARC prepare for future demand, I developed a Poisson regression model combined with Generalized Additive Models to forecast monthly visits. The model accounts for seasonal trends and predicts a continued rise in pantry usage. It estimates a new peak of approximately 40,000 monthly visits by late 2025. I built the prediction intervals on the link scale and transformed them back afterwards, which keeps them from dipping below zero visits.",
+        body: "The original model projected monthly visits through 2025, with a peak near 40,000 late in the year. The Poisson regression shown below includes a time trend, seasonal month effects and household characteristics. Its approximate 95% confidence bounds describe uncertainty in the estimated mean; they are not prediction intervals for future observed counts. I calculated them on the link scale and transformed them back so they remain positive.",
+        note: "This is a historical modeling example. This portfolio does not report a held-out error score or a comparison with actual 2025 visits. Assessing forecast accuracy would require that comparison, a baseline forecast and checks for overdispersion and time-dependent residuals.",
         code: {
           file: "predictive_modelling.R",
           src: `# Fit GLM with seasonal factors
@@ -220,7 +221,7 @@ future_df <- future_df %>%
     upper            = exp(pred$fit + 1.96 * pred$se.fit)
   )`
         },
-        image: { src: "images/dmarc2.png", alt: "Predictive model graph" }
+        image: { src: "images/dmarc2.png", alt: "Original forecast for 2025, with observed 2023–2024 visits in blue and projected mean visits in red", caption: "Original 2025 projection. The shaded band represents an approximate confidence interval for the modeled mean, not a range of future observed counts." }
       },
       {
         heading: "Analyzing Demographic Shifts",
@@ -245,7 +246,7 @@ ggplot(top_growth, aes(x = reorder(acs_demo_ext, change), y = change)) +
       },
       {
         heading: "Strategic Gap Analysis",
-        body: "Finally, I performed a gap analysis by overlaying ACS Census data onto the pantry network map. I calculated the density of the target demographic per zip code. This revealed underserved hotspots, particularly in the River Bend area, where the target population density is high but pantry coverage is low. The density is a chain of separate proportions, which assumes those characteristics are independent within a zip code. That isn't exactly true, but the joint distribution isn't published at that level and it was enough to rank zip codes against each other.",
+        body: "I overlaid ACS Census estimates onto the pantry map to identify areas for closer investigation, including River Bend. The estimate multiplies separate demographic proportions within each zip code, which assumes those characteristics are independent. That assumption is restrictive: the map is an exploratory indicator, not a measured count of residents meeting every criterion. Rankings and any siting decision would need further validation against local evidence.",
         code: {
           file: "acs_zipmap.R",
           src: `# Calculate Target Group Density
@@ -275,13 +276,13 @@ iowa_map_data <- iowa_zips %>%
     title: "Personal Site Build",
     card: {
       chip: "Static Site",
-      blurb: "The story behind how I created this website. I used HTML and Tailwind CSS for the layout, plus a CI/CD pipeline via GitHub and Cloudflare for easy updates from my laptop.",
+      blurb: "Structured project content, shared templates and a static publishing workflow for this portfolio.",
       image: null
     },
     meta: [
       { label: "Project Type", value: "Static Website" },
       { label: "Role",         value: "Development" },
-      { label: "Stack",        value: "HTML, Tailwind, Git" },
+      { label: "Stack",        value: "HTML, CSS, JavaScript" },
       { label: "Deployment",   value: "Cloudflare Pages" }
     ],
     feature: {
@@ -303,68 +304,54 @@ iowa_map_data <- iowa_zips %>%
 };`
       },
       heading: "Personal Site Build",
-      body: "The story behind how I created this website. I used both HTML5 and Tailwind CSS to build this site's aesthetic and established a CI/CD pipeline via GitHub and Cloudflare for updates on my laptop. Every case study on the site, including this one, comes out of the data file shown on the left.",
+      body: "Project details and case-study copy feed a shared build script that generates the pages. CSS and small browser scripts handle presentation and interaction, and GitHub connects the source to Cloudflare Pages.",
       actions: [
         { project: "site-build", label: "View Process", style: "primary", icon: "fa-arrow-right" }
       ]
     },
     lede: [
-      { label: "The Goal",     text: "For the last few years I have made several attempts to create a website for myself that I could easily access and update. I had already tried both Wordpress and Canva, but I was not satisfied with the limited customization available and was left paying monthly subscription fees." },
-      { label: "The Solution", text: "So, I decided to build a static site from scratch using standard HTML and Tailwind CSS. It was a good opportunity to get more comfortable with code and set up a proper development workflow. This enabled me to have full control over the domain and hosting without the overhead of a website builder." }
+      { label: "The Goal", text: "I wanted a portfolio I could update without rebuilding each page by hand. Earlier attempts in WordPress and Canva left me with limited control over the layout and ongoing subscription costs." },
+      { label: "The Solution", text: "I built a static site with structured content and shared templates. The current version uses HTML, CSS and JavaScript, with a local build that writes complete pages ready to publish through GitHub and Cloudflare Pages." }
     ],
     sections: [
       {
         heading: "Escaping the Builder Trap",
-        body: "The main driver for this project was cost and flexibility. Website builders are convenient, but they lock you into their ecosystem. By switching to HTML, I could create the exact minimalist layout I wanted. I used Tailwind CSS to handle the styling because it keeps the file small, manageable, and easy to update. The color palette lives in one CSS file as variables, and the Tailwind config points at those variables instead of repeating the hex codes. Changing a color is a single edit in a single place.",
+        body: "Moving to a static site gave me control over the layout and hosting. I keep the visual system in shared CSS: colors, typefaces, spacing and reusable components apply across the site. A change to the shared template or styles can then carry through every case study.",
         code: {
-          file: "tailwind.config.cjs",
-          src: `module.exports = {
-  darkMode: 'class',
-  content: ['../*.html', '../*.js'],
-  theme: {
-    extend: {
-      colors: {
-        page:    'var(--color-page)',
-        surface: 'var(--color-surface)',
-        ink:     'var(--color-text-primary)',
-        muted:   'var(--color-text-muted)',
-        accent:  'var(--color-accent-text)'
-      }
-    }
-  }
+          file: "Shared style tokens",
+          src: `:root {
+  --paper: #f5f3ee;
+  --ink: #1a2547;
+  --body: #45506b;
+  --link: #3f68a8;
 }`
         }
       },
       {
         heading: "Getting Off the CDN",
-        body: "For a while I loaded Tailwind straight from their CDN script. That is the fastest way to get started, but it compiles the stylesheet in the visitor's browser on every page load, and their own docs say not to ship it that way. So I moved the build onto my laptop. The browser now downloads about 22KB of finished CSS and nothing else. The one catch is that adding a new Tailwind class means I have to remember to rebuild before I push.",
+        body: "The portfolio serves finished HTML and CSS. Small JavaScript enhancements handle the image viewer, email copying and motion controls. Project text and links are present in the page itself, so they remain available before those scripts run.",
         code: {
-          file: "Terminal",
-          src: `cd tailwind-build
-npm run build:css      # writes ../assets/tailwind.css
-
-# then the usual three
-git add .
-git commit -m "Rebuild stylesheet"
-git push origin main`
+          file: "Build command",
+          src: `# Generate pages and shared assets from the source files
+node sketch-build/build.cjs`
         }
       },
       {
         heading: "The Deployment Workflow",
-        body: "I wanted the site to be as easy to update as possible. To do this, I set up a continuous deployment pipeline using GitHub and Cloudflare Pages. Now, when I want to add a new project or fix a typo, I just edit the code on my laptop and push the changes with my command Terminal to the repository. Cloudflare detects the commit and rebuilds the site automatically in seconds.",
+        body: "Source files and generated pages are tracked in Git. After rebuilding and checking the pages locally, I commit and push the changes to the deployment branch. Cloudflare Pages publishes the committed site. Keeping the generated output alongside the source makes the deployed pages reviewable.",
         code: {
           file: "Terminal",
-          src: `# The entire update process takes three commands
+          src: `node sketch-build/build.cjs
+# Review the generated pages before committing.
+git diff --stat
 git add .
-git commit -m "Added new case study"
-git push origin main
-
-# Cloudflare automatically builds and deploys to https://olivertwilliams.com`
+git commit -m "Update portfolio"
+git push`
         }
       },
       {
         heading: "My Project Update System",
-        body: "Early on, I used a custom HTML page for each individual project. I quickly realized this was wasteful with repetitive code and extremely time consuming. Every time I wanted to change the layout, I would have to edit twenty different files. After some research, I managed to build a single reusable template and a central JavaScript file to pull information from. Every case study on the site now comes out of this one file.",
+        body: "Project metadata, image paths and technical sections live in projects.js. Design case-study prose and shared summaries live in supporting content files. The build combines them with reusable page templates, so a layout change does not require editing every finished page.",
         code: {
           file: "projects.js",
           src: `const projectData = {
@@ -389,11 +376,10 @@ git push origin main
       },
       {
         heading: "How the Template Picks a Project",
-        body: "Each project is an object, and a set of functions turn it into HTML. Which function runs depends on a layout field. Design projects get the case study format with the image gallery, while data and product pages get a version with code panels and figures next to them. I kept those functions free of anything browser-specific, which turned out to matter more than I expected. It means the build can run the same code on my laptop and write each finished page out to its own file. So I still only maintain one template, but what gets deployed is a real HTML page per project.",
+        body: "A project's layout field selects a design case study or a technical article with figures and code excerpts. The Node build renders each one into its own HTML file. Visitors can open a case study directly, and the page contains its content without waiting for a client-side renderer.",
         code: {
-          file: "prerender.js",
-          src: `// the same renderers the browser would use,
-// run at build time instead
+          file: "Build process, simplified",
+          src: `// Render project content into complete pages at build time.
 
 for (const id of Object.keys(projectData)) {
   const data = projectData[id];
@@ -407,7 +393,7 @@ for (const id of Object.keys(projectData)) {
       }
     ],
     links: [
-      { label: "Source on GitHub", href: "https://github.com/olivertw12", icon: "github" }
+      { label: "Source on GitHub", href: "https://github.com/olivertw12/portfolio-website", icon: "github" }
     ]
   },
 
