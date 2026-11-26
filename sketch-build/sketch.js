@@ -43,9 +43,7 @@
     count.textContent = `${current + 1} / ${links.length}`;
     caption.textContent = description;
     image.alt = description;
-    original.href = item.dataset.original || item.href;
-    original.setAttribute('download', '');
-    original.textContent = 'Download original';
+    original.href = item.href;
     image.src = item.href;
   };
   image.addEventListener('load', () => {
@@ -119,26 +117,12 @@ document.querySelectorAll('[data-copy]').forEach(btn => {
   });
 });
 
-/* Direct downloads remain normal links; controls select the matching prepared file. */
-(() => {
-  const link = document.querySelector('[data-resume-download]');
-  if (!link) return;
-  const focusInputs = document.querySelectorAll('[name="resume-focus"]');
-  const formatInputs = document.querySelectorAll('[name="resume-format"]');
-  const update = () => {
-    const focus = document.querySelector('[name="resume-focus"]:checked')?.value || 'design';
-    const format = document.querySelector('[name="resume-format"]:checked')?.value || 'styled';
-    window.setMode?.(focus);
-    link.href = `/assets/resumes/oliver-williams-${focus}${format === 'ats' ? '-ats' : ''}.pdf`;
-    link.textContent = `Download ${focus === 'data' ? 'Data' : 'Design'} PDF`;
-    const status = document.querySelector('.download-status');
-    if (status) status.textContent = `${focus === 'data' ? 'Data' : 'Design'} · ${format === 'ats' ? 'Simple / ATS' : 'Styled'} PDF`;
-  };
-  const requested = new URLSearchParams(location.search).get('focus');
-  focusInputs.forEach(input => { if (requested === input.value) input.checked = true; input.addEventListener('change',update); });
-  formatInputs.forEach(input => input.addEventListener('change',update));
-  update();
-})();
+/* resume: the focus switch swaps the sheet's content; Save PDF prints the chosen format */
+document.querySelectorAll('[name="resume-focus"]').forEach(input => input.addEventListener('change', () => window.setMode?.(input.value)));
+document.querySelector('[data-resume-save]')?.addEventListener('click', () => {
+  const format = document.querySelector('[name="resume-format"]:checked')?.value || 'styled';
+  if (window.downloadResume) window.downloadResume(format); else { document.documentElement.dataset.format = format; window.print(); }
+});
 
 /* Pause motion: stops the drawings' boil, and remembers the choice on this device */
 { const btn = document.querySelector('[data-pause]'), root = document.documentElement;
@@ -147,3 +131,20 @@ document.querySelectorAll('[data-copy]').forEach(btn => {
   set(saved);
   btn?.addEventListener('click', () => { const on = !root.classList.contains('still'); set(on); try { localStorage.setItem('still', on ? '1' : '0'); } catch (e) {} });
 }
+
+/* practice cards: on touch screens there is no hover, so the drawing scrubs away once the card is well in view */
+if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); io.unobserve(e.target); } }), { threshold: 0.75 });
+  document.querySelectorAll('.pcard').forEach(c => io.observe(c));
+}
+
+/* recent projects carousel: Previous / Next move one card; they switch off at either end */
+document.querySelectorAll('.carousel').forEach(car => {
+  const track = car.querySelector('.track'), btns = car.querySelectorAll('[data-car]');
+  const step = () => { const li = track.querySelector('li'); return li ? li.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0) : track.clientWidth; };
+  const update = () => { const max = track.scrollWidth - track.clientWidth - 2;
+    btns.forEach(b => { b.disabled = b.dataset.car < 0 ? track.scrollLeft <= 2 : track.scrollLeft >= max; }); };
+  btns.forEach(b => b.addEventListener('click', () => track.scrollBy({ left: step() * Number(b.dataset.car), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })));
+  track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  addEventListener('resize', update); update();
+});
