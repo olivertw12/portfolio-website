@@ -1,0 +1,44 @@
+.work-archive {
+  padding-block: clamp(32px, 4vw, 64px) clamp(56px, 7vw, 96px);
+}
+.work-archive h1 {
+  margin: 0 0 clamp(28px, 3.6vw, 52px);
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  line-height: 1;
+}
+.archive-sheet {
+  padding-block: clamp(30px, 3.4vw, 48px);
+}
+.archive-sheet:first-of-type { padding-top: 0; }
+.archive-sheet h2 {
+  margin: 0 0 24px;
+  font-size: clamp(1.55rem, 2.1vw, 2rem);
+  letter-spacing: -.035em;
+}
+.archive-layout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 28px;
+  align-items: start;
+}
+.archive-piece {
+  --image-corner: 15px;
+  min-width: 0;
+}
+
+.archive-piece img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--image-corner);
+}
+.archive-piece h3 { margin: 14px 0 0; font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.17; }
+.archive-piece p { margin: 4px 0 0; color: var(--muted); font-size: .96rem; line-height: 1.45; }
+
+@media (max-width: 880px) {
+  .archive-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .archive-layout { grid-template-columns: 1fr; row-gap: 30px; }
+}
